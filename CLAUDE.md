@@ -66,7 +66,20 @@ holds it).
    asserts the *retried* request's Authorization header, not just that a
    retry happened — that distinction is what would catch this
    regressing.
-3. **No real sandbox credentials were on hand while building this** — the
+3. **`composer.json`'s `php` constraint was `^8.1` until CI actually ran
+   on 8.1/8.2 and failed at `composer install`**: "phpunit/phpunit
+   require php >=8.3 -> your php version (8.2.37) does not satisfy that
+   requirement." Confirmed by the CI error itself, not guessed. The
+   SDK's own source code needs nothing newer than 8.1 (promoted
+   constructor properties, `readonly`, `match` — all 8.0/8.1), but
+   PHPUnit 12 (the only thing actually exercising it) requires 8.3+. PHP
+   8.1 reached end-of-life in November 2025 and 8.2 is right at its own
+   boundary as of this writing, so — same reasoning as
+   `../idclearly-node`'s equivalent fix — the floor was raised to `^8.3`
+   to match what's actually installable and testable, rather than
+   downgrading PHPUnit to chase an EOL floor. If you ever lower this
+   again, actually run CI on whatever you lower it to first.
+4. **No real sandbox credentials were on hand while building this** — the
    whole test suite uses `FakeTransport`, not a live call against
    `api.idclearly.com`. Same caveat as the Node SDK; see its `CLAUDE.md`
    point 3 for the suggested next step if real credentials become

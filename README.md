@@ -10,7 +10,7 @@ This package signs every request for you (HMAC-SHA256 + JWT) and holds your real
 composer require idclearly/sdk
 ```
 
-Requires PHP 8.1+, `ext-curl`, `ext-json` — no Composer HTTP client dependency (plain cURL, the same convention Stripe's and Twilio's PHP SDKs use, specifically so this package never conflicts with whatever HTTP client version your own app already depends on).
+Requires PHP 8.3+, `ext-curl`, `ext-json` — no Composer HTTP client dependency (plain cURL, the same convention Stripe's and Twilio's PHP SDKs use, specifically so this package never conflicts with whatever HTTP client version your own app already depends on). The SDK's own code needs nothing newer than PHP 8.1, but PHPUnit 12 (the test suite) requires 8.3+ — see [CLAUDE.md](./CLAUDE.md) for why the floor is set to match that rather than downgrading PHPUnit.
 
 ## Quick start
 

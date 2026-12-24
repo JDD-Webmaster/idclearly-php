@@ -22,3 +22,7 @@ Initial release.
   helpers, no client instance required.
 - Zero Composer runtime dependencies — `ext-curl` + `ext-json` only,
   same convention Stripe-php/Twilio-php use.
+
+Requires PHP 8.3+. (Corrected before this version ever shipped: CI
+caught that PHPUnit 12 cannot actually install on PHP 8.1/8.2, despite
+an earlier `php` constraint of `^8.1` — see CLAUDE.md.)
