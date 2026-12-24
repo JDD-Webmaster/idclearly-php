@@ -1,0 +1,40 @@
+name: Release
+
+# Packagist updates itself via its own GitHub webhook on a pushed tag (see
+# PUBLISHING.md) — no publish *command* exists for Packagist the way
+# `npm publish`/`twine upload` do for npm/PyPI. This workflow's job is the
+# safety net around that: re-run the full test suite against the exact
+# commit being tagged (not trust that whatever was last pushed to main is
+# still green), and cut a human-readable GitHub Release so "what changed in
+# v0.2.0" doesn't require digging through commit history.
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  test-then-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: curl, json
+          coverage: none
+
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-progress
+
+      - name: Test
+        run: vendor/bin/phpunit
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
