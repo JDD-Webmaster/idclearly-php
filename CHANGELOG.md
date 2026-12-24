@@ -1,0 +1,24 @@
+# Changelog
+
+All notable changes to this project are documented here. Format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this project
+follows [Semantic Versioning](https://semver.org/).
+
+## [0.1.0] - 2026-12-24
+
+Initial release.
+
+### Added
+- `IDclearlyClient` — HMAC-SHA256 request signing and JWT token
+  fetch/cache/refresh, matching https://idclearly.com/docs/authentication
+  exactly (verified against the docs' own reference algorithm in tests,
+  not just against itself).
+- Resources: `quickVerify`, `subjects`, `verifications` (with `->nin`,
+  `->bvn`, `->documents`, `->facial`, `->address` sub-resources),
+  `faceCollections`, `faceDocumentCompare`, `bankStatements`, `phone`,
+  `banks`, `wallet`, `hosted`.
+- `IDclearly\Core\Signing::verifyWebhookSignature()` and
+  `::verifyHostedCallbackSignature()` — standalone static verification
+  helpers, no client instance required.
+- Zero Composer runtime dependencies — `ext-curl` + `ext-json` only,
+  same convention Stripe-php/Twilio-php use.
