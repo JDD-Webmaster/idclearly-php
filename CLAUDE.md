@@ -118,12 +118,10 @@ holds it).
 
 ## Publishing state (as of 2026-12-24)
 
-Not yet published anywhere, and no Packagist vendor namespace has been
-claimed yet for `idclearly/sdk` — unlike the npm `@idclearly` scope
-(already established by `@idclearly/face-sdk`), Packagist has no
-equivalent "claim the org first" step; the first `composer.json` pushed
-under that name and submitted to packagist.org simply claims it. See
-`PUBLISHING.md`.
+Published: `idclearly/sdk` 0.1.0 is live on Packagist
+(https://packagist.org/packages/idclearly/sdk). A GitHub webhook
+(`https://packagist.org/api/github`, `push` event) auto-syncs future
+tags — no manual update step per release. See `PUBLISHING.md`.
 
 ## Testing
 

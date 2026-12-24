@@ -1,21 +1,21 @@
 # Publishing checklist
 
-Not yet published. Will be `idclearly/sdk` on Packagist
-(https://packagist.org). Unlike npm scopes, Packagist has no "claim the
-organization first" step — the first `composer.json` with this name
-submitted to packagist.org simply claims it.
+Published: `idclearly/sdk` is live on Packagist
+(https://packagist.org/packages/idclearly/sdk), with `v0.1.0` tagged and
+picked up. The GitHub webhook from the original submit flow
+(`https://packagist.org/api/github` on the `push` event, confirmed active
+via `gh api repos/JDD-Webmaster/idclearly-php/hooks`) auto-syncs future
+tags — no manual "Update" click needed per release.
 
-## One-time setup
+## One-time setup (already done, documented for reference)
 
-1. Create a Packagist account at https://packagist.org if you don't
-   already have one (can log in with GitHub).
-2. Push this repo to GitHub (e.g. `JDD-Webmaster/idclearly-php`).
-3. On packagist.org: "Submit" → paste the GitHub repo URL. Packagist reads
+1. Packagist account at https://packagist.org (logged in via GitHub).
+2. Repo pushed to GitHub as `JDD-Webmaster/idclearly-php`.
+3. Submitted on packagist.org via the GitHub repo URL. Packagist reads
    `composer.json`'s `name` field (`idclearly/sdk`) directly — no
    separate name registration step.
-4. Set up the GitHub webhook Packagist's submit flow offers, so future
-   pushed tags auto-update the Packagist listing without a manual
-   "update" click each time.
+4. The GitHub webhook Packagist's submit flow offers was set up at the
+   same time — see confirmation above.
 
 ## Every release
 
@@ -29,12 +29,12 @@ submitted to packagist.org simply claims it.
    from a `version` field in `composer.json` — intentionally not set
    there):
    ```bash
-   git tag v0.1.0
+   git tag vX.Y.Z
    git push --tags
    ```
-3. If the GitHub webhook from setup step 4 is configured, Packagist
-   updates automatically within a minute or two. Otherwise, click
-   "Update" on the package's Packagist page by hand.
+3. The webhook updates Packagist automatically within a minute or two —
+   no manual step. If it ever doesn't (e.g. the webhook gets disabled),
+   click "Update" on the package's Packagist page by hand as a fallback.
 4. Verify:
    ```bash
    composer show idclearly/sdk --all
