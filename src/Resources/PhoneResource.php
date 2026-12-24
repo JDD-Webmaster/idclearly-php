@@ -15,9 +15,9 @@ final class PhoneResource
     }
 
     /** @return array<string, mixed> */
-    public function confirmOtp(string $reference, string $code): array
+    public function confirmOtp(string $reference, string $otp): array
     {
-        return $this->http->request('POST', '/phone/verify/confirm', ['reference' => $reference, 'code' => $code]);
+        return $this->http->request('POST', '/phone/verify/confirm', ['reference' => $reference, 'otp' => $otp]);
     }
 
     /** @return array<string, mixed> */

@@ -128,8 +128,16 @@ final class HttpClient
         if (!$ok || ($json['success'] ?? true) === false) {
             $error = $json['error'] ?? [];
 
+            // Falls back to a top-level 'message' when there's no 'error'
+            // object — the phone-verification endpoints (/phone/verify/*)
+            // don't follow the {success, error: {code, message}} envelope
+            // every other endpoint uses; they return
+            // {status: "success"|"error", message, data} instead. Without
+            // this fallback, a real "Invalid or expired OTP" from the API
+            // would silently become a generic "Request failed (HTTP 422)"
+            // here.
             throw new IDclearlyException(
-                $error['message'] ?? "Request failed (HTTP {$response->status})",
+                $error['message'] ?? $json['message'] ?? "Request failed (HTTP {$response->status})",
                 $error['code'] ?? ('HTTP_' . $response->status),
                 $response->status,
                 $json,

@@ -79,7 +79,25 @@ holds it).
    to match what's actually installable and testable, rather than
    downgrading PHPUnit to chase an EOL floor. If you ever lower this
    again, actually run CI on whatever you lower it to first.
-4. **No real sandbox credentials were on hand while building this** — the
+4. **Face-collections enroll/authenticate/search shipped with the wrong
+   field names, and the error parser missed a whole response shape** —
+   same two bugs, same root cause, found during a completeness pass
+   across all three SDKs at once; see `../idclearly-node/CLAUDE.md`'s
+   equivalent entries for the full story. Short version: enroll/
+   authenticate/search used invented field names instead of the
+   documented `subject_id`/`image_base64`(/`threshold`) — fixed, and
+   `removeFace()` (the documented `DELETE .../faces/{enrollmentId}`,
+   never implemented at all) was added. Separately, `HttpClient::parse()`
+   only ever read `error['message']`, so `/phone/verify/*` (which returns
+   `{status, message, data}`, not the standard `{success, error}` envelope)
+   turned a real "Invalid or expired OTP" into a generic "Request failed
+   (HTTP 422)" — fixed with a fallback to a top-level `message`.
+   `confirmOtp`'s own field was also wrong: `code` → `otp` (confirmed
+   against `VerifyOtpRequest::rules()` in `api-idclearly`).
+   `tests/FaceCollectionsResourceTest.php` now exists specifically to
+   assert request bodies match the docs — the original tests only ever
+   exercised `HttpClient` itself, never a resource's actual field names.
+5. **No real sandbox credentials were on hand while building this** — the
    whole test suite uses `FakeTransport`, not a live call against
    `api.idclearly.com`. Same caveat as the Node SDK; see its `CLAUDE.md`
    point 3 for the suggested next step if real credentials become

@@ -95,6 +95,25 @@ final class HttpClientTest extends TestCase
         }
     }
 
+    public function testFallsBackToATopLevelMessageWhenTheresNoErrorObject(): void
+    {
+        // The phone-verification endpoints' response shape:
+        // {status: "error", message, data} — no `success`/`error` keys.
+        $transport = new FakeTransport();
+        $transport->queue($this->json(['success' => true, 'data' => ['access_token' => 'tok_1', 'expires_in' => 3600]]));
+        $transport->queue($this->json(['status' => 'error', 'message' => 'Invalid or expired OTP.'], 422));
+
+        $client = new HttpClient('ck_test', 'sk_test', transport: $transport);
+
+        try {
+            $client->request('POST', '/phone/verify/confirm', ['reference' => 'r', 'otp' => '0']);
+            $this->fail('Expected an IDclearlyException to be thrown.');
+        } catch (IDclearlyException $e) {
+            $this->assertSame('Invalid or expired OTP.', $e->getMessage());
+            $this->assertSame(422, $e->status);
+        }
+    }
+
     public function testRejectsConstructionWithoutBothClientKeyAndApiSecret(): void
     {
         $this->expectException(\InvalidArgumentException::class);
