@@ -4,6 +4,19 @@ All notable changes to this project are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this project
 follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+- `QuickVerifyResource::verify()`'s docblock listed dead wire fields
+  `passport_number` and `company_name` — `verify()` just forwards
+  `$params` as-is, so no runtime behavior was wrong, but the docblock
+  (the primary reference surfaced via IDE tooltips) was. Corrected to
+  `passport_image` (base64 photo of the passport's photo page — Dojah
+  Document Analysis OCRs and authenticity-checks it directly) and
+  `company_type` (the registered entity type enum, not a free-text
+  company name). `date_of_birth` is now documented as optional for
+  every check, not required for passport specifically.
+
 ## [0.1.0] - 2026-12-24
 
 Initial release.
